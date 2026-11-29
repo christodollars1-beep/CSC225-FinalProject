@@ -22,9 +22,9 @@
     } catch (error) {
       console.error('Error fetching immigration data:', error);
       for (const id of Object.values(fields)) {
-        document.getElementById(id).textContent = "Data unavailable due to an error.";
+        document.getElementById(id).textContent = "Data unavailable, please try refreshing.";
       }
-      document.getElementById("last-updated").textContent = "Data unavailable due to an error.";
+      document.getElementById("last-updated").textContent = "Data unavailable, Please try refreshing.";
     }
   }
   fetchImmigrationData(); // Call the function to fetch immigration data
