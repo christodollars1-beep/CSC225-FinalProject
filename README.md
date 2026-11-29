@@ -1,1 +1,33 @@
-# 
+# U.S. Immigration Court Facts — CSC 225 Final Project (Fall 2026)
+
+This project shows U.S. immigration court case totals and asylum decisions from public government data on openimmigration.us.
+
+# Project Progress (Steps 1–7)
+
+- Step 1 — Project Setup:
+  - What happened: I started with an empty folder and needed to set up my files and GitHub repo.
+  - How I solved it: I created the CSC225-Rebuild repository with index.html, overview.js, and README.md.
+
+- Step 2 — Title and Intro Paragraph:
+  - What happened: The homepage was blank and needed a title and short intro.
+  - How I solved it: I added the main heading (U.S. Immigration Court Facts) and a short paragraph in my own words explaining what the page is for.
+
+- Step 3 — Adding Bootstrap and the Green Banner:
+  - What happened: The page needed styling and a main summary box at the top for the biggest numbers.
+  - How I solved it: I linked Bootstrap 5.3.3 in index.html and built the green banner for Total Immigration Court Cases and Total Asylum Grants.
+
+- Step 4 — Fetching Live Data and Matching JSON Fields:
+  - What happened: The page needed real numbers from stats.json instead of empty text, and the labels had to match the real names inside stats.json.
+  - How I solved it: I wrote fetchImmigrationData() in overview.js to fetch openimmigration.us/data/stats.json, used .toLocaleString() so the numbers show with commas, and matched my HTML IDs to the exact field names (totalCases, asylumGranted, asylumDenied, removalOrders, voluntaryDeparture, adminClosure).
+
+- Step 5 — Four Outcome Cards and Loops:
+  - What happened: I needed four colored cards for the other case outcomes, my numbers looked too small, repeating document.getElementById six times was messy, and my container div was missing a closing tag.
+  - How I solved it: I built the four cards, used a fields object with Object.entries() and Object.values() loops to fill them, added Bootstrap classes (fs-1, fs-2, fs-3, fw-bold) so the numbers stand out, and added the missing closing div tag.
+
+- Step 6 — Testing Error Handling:
+  - What happened: I needed to test if the catch block worked when the link broke, I accidentally had a duplicate function declaration in overview.js, and the old error text was not clear for visitors.
+  - How I solved it: I removed the duplicate declaration, changed the URL in fetch to a wrong address (statss.json) to check that the Console caught the 404 error, changed the fallback text to "Data unavailable, please try refreshing.", and put the right URL back in fetch.
+
+- Step 7 — Yearly Trends Page:
+  - What happened: I needed a second page to show 37 years (1990–2026) of filings, grants, and denials from yearly-trends.json, and the tbody ID had to match so the table would not stay empty.
+  - How I solved it: I created trends.html with id="trends-body" on the tbody so document.getElementById("trends-body") in trends.js finds the right spot. In trends.js, for (const entry of trends) goes through the JSON list one year at a time, document.createElement builds a new tr row and four td cells, .textContent puts each number in its cell, and appendChild puts the td cells into the tr row and the row into trends-body. I also tested a broken URL in fetch to confirm the error message worked before putting the right URL back.
