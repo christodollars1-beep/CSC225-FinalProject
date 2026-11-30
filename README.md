@@ -42,4 +42,4 @@ This project shows U.S. immigration court case totals and asylum decisions from 
 
   - Step 10 — Publishing Live on GitHub Pages:
   - What happened: The project files were pushed to GitHub, and I needed to publish the website online so visitors and my instructor can view both pages in a browser.
-  - How I solved it: I opened my CSC225-Rebuild repository Settings, went to Pages, selected the master branch and / (root) folder, clicked Save, and verified that both index.html and trends.html load live with real data and working search/chart features at https://christodollars1-beep.github.io/CSC225-FinalProject/.
+  - How I solved it: I opened my CSC225-FinalProjec repository Settings, went to Pages, selected the master branch and / (root) folder, clicked Save, and verified that both index.html and trends.html load live with real data and working search/chart features at https://christodollars1-beep.github.io/CSC225-FinalProject/.
