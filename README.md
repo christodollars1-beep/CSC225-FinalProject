@@ -2,7 +2,7 @@
 
 This project shows U.S. immigration court case totals and asylum decisions from public government data on openimmigration.us.
 
-# Project Progress (Steps 1–9)
+## Project Progress (Steps 1–10)
 
 - Step 1 — Project Setup:
   - What happened: I started with an empty folder and needed to set up my files and GitHub repo.
@@ -39,3 +39,7 @@ This project shows U.S. immigration court case totals and asylum decisions from 
   - Step 9 — Yearly Trends Line Chart:
   - What happened: I needed a line chart on the trends page that shows the same data as the table and updates when the user searches, and the chart also looked narrow inside the card until I gave it a fixed height and responsive options.
   - How I solved it: I added the Chart.js script tag from jsDelivr in trends.html and placed a canvas with id="trends-chart" inside a card and a fixed-height div (350px). In trends.js, I stored the chart in an outer trendsChart variable, created it once in createChart(list) using .map() for the years and each dataset (Filed, Grants, Denials), added responsive: true and maintainAspectRatio: false in options so it fills the full card width, and updated the chart's labels, data, and trendsChart.update() inside the search listener.
+
+  - Step 10 — Publishing Live on GitHub Pages:
+  - What happened: The project files were pushed to GitHub, and I needed to publish the website online so visitors and my instructor can view both pages in a browser.
+  - How I solved it: I opened my CSC225-Rebuild repository Settings, went to Pages, selected the master branch and / (root) folder, clicked Save, and verified that both index.html and trends.html load live with real data and working search/chart features at https://christodollars1-beep.github.io/CSC225-Rebuild/.
