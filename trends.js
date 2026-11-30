@@ -72,6 +72,10 @@ function createChart(list) {
           tension: 0.2
         }
       ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false
     }
   });
 }
