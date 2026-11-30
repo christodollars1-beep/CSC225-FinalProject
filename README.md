@@ -31,3 +31,11 @@ This project shows U.S. immigration court case totals and asylum decisions from 
 - Step 7 — Yearly Trends Page:
   - What happened: I needed a second page to show 37 years (1990–2026) of filings, grants, and denials from yearly-trends.json, and the tbody ID had to match so the table would not stay empty.
   - How I solved it: I created trends.html with id="trends-body" on the tbody so document.getElementById("trends-body") in trends.js finds the right spot. In trends.js, for (const entry of trends) goes through the JSON list one year at a time, document.createElement builds a new tr row and four td cells, .textContent puts each number in its cell, and appendChild puts the td cells into the tr row and the row into trends-body. I also tested a broken URL in fetch to confirm the error message worked before putting the right URL back.
+  
+  - Step 8 — Year Search Filter:
+  - What happened: I needed a way for visitors to filter the 37-year table by year, the full JSON list had to stay available outside fetchYearlyTrends(), and an empty search needed a clear message instead of a blank table.
+  - How I solved it: I added an input box with id="year-search" above the table in trends.html. In trends.js, I saved the fetched list in an outer allTrends variable, moved the row-building loop into renderRows(list) so it clears trends-body before drawing rows, added an input listener on year-search to filter allTrends by matching years, and showed "No years match that search." when the filtered list is empty.
+
+  - Step 9 — Yearly Trends Line Chart:
+  - What happened: I needed a line chart on the trends page that shows the same data as the table and updates when the user searches, and the chart also looked narrow inside the card until I gave it a fixed height and responsive options.
+  - How I solved it: I added the Chart.js script tag from jsDelivr in trends.html and placed a canvas with id="trends-chart" inside a card and a fixed-height div (350px). In trends.js, I stored the chart in an outer trendsChart variable, created it once in createChart(list) using .map() for the years and each dataset (Filed, Grants, Denials), added responsive: true and maintainAspectRatio: false in options so it fills the full card width, and updated the chart's labels, data, and trendsChart.update() inside the search listener.
