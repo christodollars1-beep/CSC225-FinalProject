@@ -14,7 +14,13 @@
     </p>
 
     <div class="mt-4">
-      <input type="text" id="year-search" class="form-control" placeholder="Search by year (e.g. 2000)">
+      <input type="text" id="year-search" class="form-control" placeholder="Search by year (e.g. 2024)">
+    </div>
+
+    <div class="card my-4">
+      <div class="card-body">
+        <canvas id="trends-chart"></canvas>
+      </div>
     </div>
 
     <div class="table-responsive mt-3">
@@ -32,6 +38,8 @@
     </div>
   </div>
 
+  <!-- Double-check that the version number matches your Step 9 instructions -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="trends.js" defer></script>
 </body>
 </html>
