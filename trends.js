@@ -1,5 +1,14 @@
-let allTrends = []; // This is a global variable that to store all trends data
+let allTrends = []; // Global store for all trends data
 let trendsChart = null;
+let sortKey = "year";          // Current column to sort by
+let sortDirection = "asc";     // "asc" or "desc"
+
+function sortBy(list, key, direction) {
+  return [...list].sort(function (a, b) {
+    const result = a[key] - b[key];
+    return direction === "desc" ? -result : result;
+  });
+}
 
 function renderRows(list) {
   const tableBody = document.getElementById("trends-body");
@@ -80,6 +89,36 @@ function createChart(list) {
   });
 }
 
+function updateChart(list) {
+  if (!trendsChart) return;
+
+  trendsChart.data.labels = list.map(function (entry) {
+    return entry.year;
+  });
+  trendsChart.data.datasets[0].data = list.map(function (entry) {
+    return entry.filed;
+  });
+  trendsChart.data.datasets[1].data = list.map(function (entry) {
+    return entry.grants;
+  });
+  trendsChart.data.datasets[2].data = list.map(function (entry) {
+    return entry.denials;
+  });
+  trendsChart.update();
+}
+
+// Applies the search filter and the current sort, then updates the table and chart
+function applyView() {
+  const query = document.getElementById("year-search").value.trim();
+  const filtered = allTrends.filter(function (entry) {
+    return String(entry.year).includes(query);
+  });
+  const sorted = sortBy(filtered, sortKey, sortDirection);
+
+  renderRows(sorted);
+  updateChart(sorted);
+}
+
 async function fetchYearlyTrends() {
   const tableBody = document.getElementById("trends-body");
 
@@ -91,8 +130,10 @@ async function fetchYearlyTrends() {
 
     const data = await response.json();
     allTrends = data;
-    renderRows(allTrends);
-    createChart(allTrends);
+    applyView();
+    if (!trendsChart) {
+      createChart(sortBy(allTrends, sortKey, sortDirection));
+    }
   } catch (error) {
     console.error("Error fetching yearly trends:", error);
     tableBody.innerHTML = '<tr><td colspan="4" class="text-danger text-center">Data unavailable, please try refreshing.</td></tr>';
@@ -100,28 +141,19 @@ async function fetchYearlyTrends() {
 }
 
 const searchInput = document.getElementById("year-search");
-searchInput.addEventListener("input", function () {
-  const query = searchInput.value.trim();
-  const filtered = allTrends.filter(function (entry) {
-    return String(entry.year).includes(query);
-  });
-  renderRows(filtered);
+searchInput.addEventListener("input", applyView);
 
-  if (trendsChart) {
-    trendsChart.data.labels = filtered.map(function (entry) {
-      return entry.year;
-    });
-    trendsChart.data.datasets[0].data = filtered.map(function (entry) {
-      return entry.filed;
-    });
-    trendsChart.data.datasets[1].data = filtered.map(function (entry) {
-      return entry.grants;
-    });
-    trendsChart.data.datasets[2].data = filtered.map(function (entry) {
-      return entry.denials;
-    });
-    trendsChart.update();
-  }
+const sortSelect = document.getElementById("sort-key");
+sortSelect.addEventListener("change", function () {
+  sortKey = sortSelect.value;
+  applyView();
+});
+
+const directionButton = document.getElementById("sort-direction");
+directionButton.addEventListener("click", function () {
+  sortDirection = sortDirection === "asc" ? "desc" : "asc";
+  directionButton.textContent = sortDirection === "asc" ? "Ascending" : "Descending";
+  applyView();
 });
 
 fetchYearlyTrends();
