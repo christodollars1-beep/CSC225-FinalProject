@@ -110,8 +110,15 @@ function updateChart(list) {
 // Applies the search filter and the current sort, then updates the table and chart
 function applyView() {
   const query = document.getElementById("year-search").value.trim();
+  const fromValue = document.getElementById("year-from").value;
+  const toValue = document.getElementById("year-to").value;
+  const fromYear = fromValue === "" ? -Infinity : Number(fromValue);
+  const toYear = toValue === "" ? Infinity : Number(toValue);
+
   const filtered = allTrends.filter(function (entry) {
-    return String(entry.year).includes(query);
+    const matchesText = String(entry.year).includes(query);
+    const matchesRange = entry.year >= fromYear && entry.year <= toYear;
+    return matchesText && matchesRange;
   });
   const sorted = sortBy(filtered, sortKey, sortDirection);
 
@@ -148,6 +155,9 @@ sortSelect.addEventListener("change", function () {
   sortKey = sortSelect.value;
   applyView();
 });
+
+document.getElementById("year-from").addEventListener("input", applyView);
+document.getElementById("year-to").addEventListener("input", applyView);
 
 const directionButton = document.getElementById("sort-direction");
 directionButton.addEventListener("click", function () {
