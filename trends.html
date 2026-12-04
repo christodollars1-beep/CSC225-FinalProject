@@ -12,14 +12,17 @@
       --ng-green-dark: #006b41;
       --ng-white: #ffffff;
     }
+    /* Full-page background: photo with a light white overlay so content stays readable */
+    body {
+      background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)), url("background.jpg") center/cover fixed no-repeat;
+      min-height: 100vh;
+    }
+    /* Banner: solid green gradient */
     .hero-nigeria {
-      background: linear-gradient(rgba(0, 135, 81, 0.75), rgba(0, 107, 65, 0.85)), url("background.jpeg") center/cover no-repeat;
+      background: linear-gradient(135deg, var(--ng-green) 0%, var(--ng-green-dark) 100%);
       border-bottom: 10px solid #ffffff;
       position: relative;
       overflow: hidden;
-    }
-    .hero-nigeria > * {
-      position: relative;
     }
     .btn-ng {
       background-color: var(--ng-green);
@@ -40,6 +43,10 @@
     .table-ng-head {
       background-color: var(--ng-green);
       color: var(--ng-white);
+    }
+    /* Cards and table sit on a white panel so the data stays crisp */
+    .card, .table-responsive {
+      background-color: #ffffff;
     }
   </style>
 </head>
