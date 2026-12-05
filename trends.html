@@ -12,14 +12,20 @@
       --ng-green-dark: #006b41;
       --ng-white: #ffffff;
     }
-    /* Full-page background: photo with a light white overlay so content stays readable */
+    /* Full-page background: photo under a dark green overlay */
     body {
-      background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)), url("background.jpeg") center/cover fixed no-repeat;
+      background: linear-gradient(rgba(0, 35, 22, 0.72), rgba(0, 35, 22, 0.72)), url("background.jpg") center/cover fixed no-repeat;
       min-height: 100vh;
     }
-    /* Banner: solid green gradient */
+    /* White panel behind the content so text and table stay readable */
+    .page-panel {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+    /* Banner: the photo again, with a green overlay on top */
     .hero-nigeria {
-      background: linear-gradient(135deg, var(--ng-green) 0%, var(--ng-green-dark) 100%);
+      background: linear-gradient(rgba(0, 135, 81, 0.6), rgba(0, 80, 50, 0.75)), url("background.jpg") center/cover no-repeat;
       border-bottom: 10px solid #ffffff;
       position: relative;
       overflow: hidden;
@@ -44,10 +50,6 @@
       background-color: var(--ng-green);
       color: var(--ng-white);
     }
-    /* Cards and table sit on a white panel so the data stays crisp */
-    .card, .table-responsive {
-      background-color: #ffffff;
-    }
   </style>
 </head>
 <body>
@@ -66,7 +68,7 @@
     </div>
   </nav>
 
-  <div class="container my-5" id="top">
+  <div class="container my-5 page-panel shadow-lg" id="top">
 
     <header class="hero-nigeria text-white rounded-4 p-4 p-md-5 mb-4 shadow">
       <span class="badge bg-white ng-text fw-bold mb-3">
