@@ -1,5 +1,8 @@
 # U.S. Immigration Court Facts (CSC 225 Final Project, Fall 2026)
 
+
+Created by Oluwatoyin Ajibade
+
 ## Project Overview
 
 I built this website to display U.S. immigration court records and asylum decision numbers in a clear, easy-to-browse layout. The data comes from DOJ EOIR FOIA case data (February 2026), served through openimmigration.us. The site is split into two main pages: an Overview page that shows the big-picture case totals, and a Trends page where visitors can look through yearly numbers using a search box, sorting buttons, a year range filter, a line chart, and a separate detail page for each year.
