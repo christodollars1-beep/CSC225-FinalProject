@@ -14,11 +14,20 @@
     }
     /* Full-page background: photo under a dark green overlay */
     body {
-  background: linear-gradient(rgba(0, 35, 22, 0.55), rgba(0, 35, 22, 0.55)), url("background.jpg") center/cover fixed no-repeat;
+  background: linear-gradient(rgba(0, 35, 22, 0.55), rgba(0, 35, 22, 0.55)), url("background.jpeg") center/cover fixed no-repeat;
   min-height: 100vh;
 }
+.page-panel {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 2rem;
+  }
+  .helper-text {
+    color: #004d2c;
+    font-weight: 600;
+  }
 .hero-nigeria {
-  background: linear-gradient(rgba(0, 107, 65, 0.92), rgba(0, 61, 36, 0.96)), url("background.jpg") center/cover no-repeat;
+  background: linear-gradient(rgba(0, 107, 65, 0.92), rgba(0, 61, 36, 0.96)), url("background.jpeg") center/cover no-repeat;
   border-bottom: 10px solid #ffffff;
   position: relative;
   overflow: hidden;
@@ -76,7 +85,7 @@
 
     <div class="mt-4">
       <input type="text" id="year-search" class="form-control form-control-lg ng-border" placeholder="Search by year (e.g. 2024)">
-      <p class="form-text fs-6 ng-text fw-semibold">Edit the From and To years to filter the table and chart. Clear a box to remove that limit.</p>
+      <p class="form-text fs-6 helper-text">Edit the From and To years to filter the table and chart. Clear a box to remove that limit.</p>
     </div>
 
     <div class="d-flex flex-wrap gap-3 align-items-center mb-3 mt-3">
