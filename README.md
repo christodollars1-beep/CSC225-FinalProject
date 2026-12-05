@@ -1,45 +1,57 @@
-# U.S. Immigration Court Facts — CSC 225 Final Project (Fall 2026)
+# U.S. Immigration Court Facts (CSC 225 Final Project, Fall 2026)
 
-This project shows U.S. immigration court case totals and asylum decisions from public government data on openimmigration.us.
+## Project Overview
 
-## Project Progress (Steps 1–10)
+I built this website to display U.S. immigration court records and asylum decision numbers in a clear, easy-to-browse layout. The data comes from DOJ EOIR FOIA case data (February 2026), served through openimmigration.us. The site is split into two main pages: an Overview page that shows the big-picture case totals, and a Trends page where visitors can look through yearly numbers using a search box, sorting buttons, a year range filter, a line chart, and a separate detail page for each year.
 
-- Step 1 — Project Setup:
-  - What happened: I started with an empty folder and needed to set up my files and GitHub repo.
-  - How I solved it: I created the CSC225-Rebuild repository with index.html, overview.js, and README.md.
+## Live Links
 
-- Step 2 — Title and Intro Paragraph:
-  - What happened: The homepage was blank and needed a title and short intro.
-  - How I solved it: I added the main heading (U.S. Immigration Court Facts) and a short paragraph in my own words explaining what the page is for.
+https://github.com/christodollars1-beep/CSC225-FinalProject
 
-- Step 3 — Adding Bootstrap and the Green Banner:
-  - What happened: The page needed styling and a main summary box at the top for the biggest numbers.
-  - How I solved it: I linked Bootstrap 5.3.3 in index.html and built the green banner for Total Immigration Court Cases and Total Asylum Grants.
+https://christodollars1-beep.github.io/CSC225-FinalProject/index.html
 
-- Step 4 — Fetching Live Data and Matching JSON Fields:
-  - What happened: The page needed real numbers from stats.json instead of empty text, and the labels had to match the real names inside stats.json.
-  - How I solved it: I wrote fetchImmigrationData() in overview.js to fetch openimmigration.us/data/stats.json, used .toLocaleString() so the numbers show with commas, and matched my HTML IDs to the exact field names (totalCases, asylumGranted, asylumDenied, removalOrders, voluntaryDeparture, adminClosure).
+https://christodollars1-beep.github.io/CSC225-FinalProject/trends.html
 
-- Step 5 — Four Outcome Cards and Loops:
-  - What happened: I needed four colored cards for the other case outcomes, my numbers looked too small, repeating document.getElementById six times was messy, and my container div was missing a closing tag.
-  - How I solved it: I built the four cards, used a fields object with Object.entries() and Object.values() loops to fill them, added Bootstrap classes (fs-1, fs-2, fs-3, fw-bold) so the numbers stand out, and added the missing closing div tag.
+## How to Use the Site
 
-- Step 6 — Testing Error Handling:
-  - What happened: I needed to test if the catch block worked when the link broke, I accidentally had a duplicate function declaration in overview.js, and the old error text was not clear for visitors.
-  - How I solved it: I removed the duplicate declaration, changed the URL in fetch to a wrong address (statss.json) to check that the Console caught the 404 error, changed the fallback text to "Data unavailable, please try refreshing.", and put the right URL back in fetch.
+Overview: When you open the home page, you will see cards showing Total Immigration Court Cases, Total Asylum Grants, Total Asylum Denials, Total Removal Orders, Total Voluntary Departures, and Total Admin Closures. Right below the cards, the "Data current through" line tells you the exact date the records were last updated (2026-02-01).
 
-- Step 7 — Yearly Trends Page:
-  - What happened: I needed a second page to show 37 years (1990–2026) of filings, grants, and denials from yearly-trends.json, and the tbody ID had to match so the table would not stay empty.
-  - How I solved it: I created trends.html with id="trends-body" on the tbody so document.getElementById("trends-body") in trends.js finds the right spot. In trends.js, for (const entry of trends) goes through the JSON list one year at a time, document.createElement builds a new tr row and four td cells, .textContent puts each number in its cell, and appendChild puts the td cells into the tr row and the row into trends-body. I also tested a broken URL in fetch to confirm the error message worked before putting the right URL back.
+Trends: On the Trends page, you can type a specific year into the search box to find it right away, or use the dropdown menu and Ascending/Descending button to reorder the table. If you only want to see a certain time period, type a starting year in the From box and an ending year in the To box. Clearing either box brings the full list back.
 
-  - Step 8 — Year Search Filter:
-  - What happened: I needed a way for visitors to filter the 37-year table by year, the full JSON list had to stay available outside fetchYearlyTrends(), and an empty search needed a clear message instead of a blank table.
-  - How I solved it: I added an input box with id="year-search" above the table in trends.html. In trends.js, I saved the fetched list in an outer allTrends variable, moved the row-building loop into renderRows(list) so it clears trends-body before drawing rows, added an input listener on year-search to filter allTrends by matching years, and showed "No years match that search." when the filtered list is empty.
+Year detail: Clicking any row in the Trends table opens a separate page just for that year. It displays that year's numbers side by side with the previous year so you can see how things changed. Since 1990 is the earliest year in the file, it does not have a prior year to compare against.
 
-  - Step 9 — Yearly Trends Line Chart:
-  - What happened: I needed a line chart on the trends page that shows the same data as the table and updates when the user searches, and the chart also looked narrow inside the card until I gave it a fixed height and responsive options.
-  - How I solved it: I added the Chart.js script tag from jsDelivr in trends.html and placed a canvas with id="trends-chart" inside a card and a fixed-height div (350px). In trends.js, I stored the chart in an outer trendsChart variable, created it once in createChart(list) using .map() for the years and each dataset (Filed, Grants, Denials), added responsive: true and maintainAspectRatio: false in options so it fills the full card width, and updated the chart's labels, data, and trendsChart.update() inside the search listener.
+## Data Sources and API
 
-  - Step 10 — Publishing Live on GitHub Pages:
-  - What happened: The project files were pushed to GitHub, and I needed to publish the website online so visitors and my instructor can view both pages in a browser.
-  - How I solved it: I opened my CSC225-FinalProject repository Settings, went to Pages, selected the master branch and / (root) folder, clicked Save, and verified that both index.html and trends.html load live with real data and working search/chart features at https://christodollars1-beep.github.io/CSC225-Rebuild/.
+The data comes from DOJ EOIR FOIA case data (February 2026), served through openimmigration.us using two public JSON endpoints:
+
+Overview endpoint: https://www.openimmigration.us/data/stats.json
+
+This file supplies the numbers for the Overview page, including Total Immigration Court Cases, Total Asylum Grants, Total Asylum Denials, Total Removal Orders, Total Voluntary Departures, Total Admin Closures, and the lastUpdated date.
+
+Trends and Year detail endpoint: https://www.openimmigration.us/data/yearly-trends.json
+
+This file supplies the yearly records for the Trends table, the line chart, and the individual year detail pages, listing filed cases, grants, and denials for each year.
+
+I opened both links directly in my browser while building the site and confirmed they are public and do not require an API key or login.
+
+## Third-Party Tools
+
+Bootstrap 5.3.3 (layout and components)
+
+Bootstrap Icons 1.11.3 (icons)
+
+Chart.js 4.4.4 (line chart on the Trends page)
+
+## Challenges and Lessons Learned
+
+While building this project, I ran into a few real problems with file setups, styling, and syncing my code to GitHub, and fixing them taught me a lot about how the pieces fit together.
+
+Early on, my background image would not show up at all because the file was saved as background.jpeg, while my CSS was looking for background.jpg. Once I matched the file extensions, the photo only appeared inside the top header banner until I moved the styling to the body tag so it covered the whole screen. I also had a hard time seeing my changes online at first. Even after saving my work locally, my live github.io site stayed outdated until I got used to staging, committing, and clicking Sync Changes in VS Code, and then doing a hard refresh in my browser to clear the old cached version.
+
+I also made a few copy-and-paste mistakes while putting the pages together. At one point, I accidentally pasted the year detail code into trends.html, which wiped out the Trends page, and a partial paste in trends.js broke the script before it could draw the chart or table. I also realized the year detail link was giving a 'File not found' error simply because I had not created year-detail.html in the folder yet. On top of that, having two copies of the sort and From/To filter controls on the page caused duplicate HTML IDs. I cleaned those up by removing the extra buttons and replacing broken files completely instead of patching small pieces of code.
+
+Finally, I spent time fixing visual and workflow issues. The default grey outline buttons and light helper text were hard to read over the background photo, and deleting the .page-panel rule by accident made my white content box disappear. I brought the white panel back, tweaked the background overlay opacity a few times, switched to darker green text and solid buttons, and replaced the grey placeholder text in the year boxes with real starting values. I also figured out how the live year filter behaves when typing partial numbers or backwards date ranges, and in VS Code, I learned to check only the files I actually changed—closing out of extra 'Working Tree' comparison tabs and leaving my unfinished README unstaged until it was ready to push.
+
+## Credits and AI Disclosure
+
+The background image was generated with Google Gemini ("Nano Banana"). I used it for a class project and kept the credit in this README. Everything else, including the code and layout, is my own work.
