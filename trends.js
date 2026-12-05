@@ -1,7 +1,7 @@
-let allTrends = []; // Global store for all trends data
+let allTrends = [];
 let trendsChart = null;
-let sortKey = "year";          // Current column to sort by
-let sortDirection = "asc";     // "asc" or "desc"
+let sortKey = "year";
+let sortDirection = "asc";
 
 function sortBy(list, key, direction) {
   return [...list].sort(function (a, b) {
@@ -21,6 +21,17 @@ function renderRows(list) {
 
   for (const entry of list) {
     const row = document.createElement("tr");
+    row.style.cursor = "pointer";
+    row.tabIndex = 0;
+    row.title = "View details for " + entry.year;
+
+    const openDetail = function () {
+      window.location.href = "year-detail.html?year=" + encodeURIComponent(entry.year);
+    };
+    row.addEventListener("click", openDetail);
+    row.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") openDetail();
+    });
 
     const yearCell = document.createElement("td");
     yearCell.textContent = entry.year;
@@ -49,33 +60,25 @@ function createChart(list) {
   trendsChart = new Chart(canvas, {
     type: "line",
     data: {
-      labels: list.map(function (entry) {
-        return entry.year;
-      }),
+      labels: list.map(function (entry) { return entry.year; }),
       datasets: [
-        {
+                {
           label: "Filed",
-          data: list.map(function (entry) {
-            return entry.filed;
-          }),
+          data: list.map(function (entry) { return entry.filed; }),
           borderColor: "#0d6efd",
           backgroundColor: "#0d6efd",
           tension: 0.2
         },
         {
           label: "Grants",
-          data: list.map(function (entry) {
-            return entry.grants;
-          }),
+          data: list.map(function (entry) { return entry.grants; }),
           borderColor: "#198754",
           backgroundColor: "#198754",
           tension: 0.2
         },
         {
           label: "Denials",
-          data: list.map(function (entry) {
-            return entry.denials;
-          }),
+          data: list.map(function (entry) { return entry.denials; }),
           borderColor: "#dc3545",
           backgroundColor: "#dc3545",
           tension: 0.2
@@ -92,22 +95,13 @@ function createChart(list) {
 function updateChart(list) {
   if (!trendsChart) return;
 
-  trendsChart.data.labels = list.map(function (entry) {
-    return entry.year;
-  });
-  trendsChart.data.datasets[0].data = list.map(function (entry) {
-    return entry.filed;
-  });
-  trendsChart.data.datasets[1].data = list.map(function (entry) {
-    return entry.grants;
-  });
-  trendsChart.data.datasets[2].data = list.map(function (entry) {
-    return entry.denials;
-  });
+  trendsChart.data.labels = list.map(function (entry) { return entry.year; });
+  trendsChart.data.datasets[0].data = list.map(function (entry) { return entry.filed; });
+  trendsChart.data.datasets[1].data = list.map(function (entry) { return entry.grants; });
+  trendsChart.data.datasets[2].data = list.map(function (entry) { return entry.denials; });
   trendsChart.update();
 }
 
-// Applies the search filter and the current sort, then updates the table and chart
 function applyView() {
   const query = document.getElementById("year-search").value.trim();
   const fromValue = document.getElementById("year-from").value;
@@ -147,22 +141,18 @@ async function fetchYearlyTrends() {
   }
 }
 
-const searchInput = document.getElementById("year-search");
-searchInput.addEventListener("input", applyView);
-
-const sortSelect = document.getElementById("sort-key");
-sortSelect.addEventListener("change", function () {
-  sortKey = sortSelect.value;
-  applyView();
-});
-
+document.getElementById("year-search").addEventListener("input", applyView);
 document.getElementById("year-from").addEventListener("input", applyView);
 document.getElementById("year-to").addEventListener("input", applyView);
 
-const directionButton = document.getElementById("sort-direction");
-directionButton.addEventListener("click", function () {
+document.getElementById("sort-key").addEventListener("change", function () {
+  sortKey = this.value;
+  applyView();
+});
+
+document.getElementById("sort-direction").addEventListener("click", function () {
   sortDirection = sortDirection === "asc" ? "desc" : "asc";
-  directionButton.textContent = sortDirection === "asc" ? "Ascending" : "Descending";
+  this.textContent = sortDirection === "asc" ? "Ascending" : "Descending";
   applyView();
 });
 

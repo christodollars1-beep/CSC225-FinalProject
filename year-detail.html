@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSC 225 Fall 2026 Final Project | Year Detail</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --ng-green: #008751;
+      --ng-green-dark: #006b41;
+      --ng-white: #ffffff;
+    }
+    body {
+      background: linear-gradient(rgba(0, 35, 22, 0.55), rgba(0, 35, 22, 0.55)), url("background.jpeg") center/cover fixed no-repeat;
+      min-height: 100vh;
+    }
+    .page-panel {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+    .helper-text {
+      color: #004d2c;
+      font-weight: 600;
+    }
+    .hero-nigeria {
+      background: linear-gradient(rgba(0, 107, 65, 0.92), rgba(0, 61, 36, 0.96)), url("background.jpeg") center/cover no-repeat;
+      border-bottom: 10px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-ng {
+      background-color: var(--ng-green);
+      border-color: var(--ng-green);
+      color: var(--ng-white);
+    }
+    .btn-ng:hover {
+      background-color: var(--ng-green-dark);
+      border-color: var(--ng-green-dark);
+      color: var(--ng-white);
+    }
+    .ng-text {
+      color: var(--ng-green) !important;
+    }
+    .table-ng-head {
+      background-color: var(--ng-green);
+      color: var(--ng-white);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top" style="background-color: var(--ng-green);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">Immigration Trends</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Overview</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="trends.html">Trends</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-5 page-panel shadow-lg" id="top">
+
+    <header class="hero-nigeria text-white rounded-4 p-4 p-md-5 mb-4 shadow">
+      <span class="badge bg-white ng-text fw-bold mb-3">
+        <i class="bi bi-search"></i> Year detail
+      </span>
+      <h1 class="fw-bold" id="detail-title">LOADING YEAR DATA</h1>
+      <p class="lead mb-0">
+        Numbers for one year, compared with the year before. Use the back button to return to all years.
+      </p>
+    </header>
+
+    <p id="detail-status" class="helper-text fw-semibold fs-6"></p>
+
+    <div class="row g-3 text-center mb-4">
+      <div class="col-6 col-md-3">
+        <div class="bg-primary text-white rounded-3 p-4">
+          <div class="fs-6 fw-bold"><i class="bi bi-folder2-open"></i> Filed</div>
+          <div id="detail-filed" class="fs-3 fw-bold mt-2">—</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bg-success text-white rounded-3 p-4">
+          <div class="fs-6 fw-bold"><i class="bi bi-check-circle"></i> Grants</div>
+          <div id="detail-grants" class="fs-3 fw-bold mt-2">—</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bg-danger text-white rounded-3 p-4">
+          <div class="fs-6 fw-bold"><i class="bi bi-x-circle"></i> Denials</div>
+          <div id="detail-denials" class="fs-3 fw-bold mt-2">—</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="bg-warning text-dark rounded-3 p-4">
+          <div class="fs-6 fw-bold"><i class="bi bi-percent"></i> Grant rate</div>
+          <div id="detail-rate" class="fs-3 fw-bold mt-2">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-striped table-bordered mb-0">
+        <thead class="table-ng-head">
+          <tr>
+            <th>Measure</th>
+            <th>This year</th>
+            <th>Previous year</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody id="detail-compare-body"></tbody>
+      </table>
+    </div>
+
+    <p class="form-text helper-text mt-3">Grant rate is grants divided by filed cases. Grants and denials may not add up to filed cases, because some cases end another way.</p>
+
+    <a href="trends.html" class="btn btn-ng fw-semibold px-4 mt-3">Back to all years</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedYear = Number(params.get("year"));
+    const statusLine = document.getElementById("detail-status");
+
+    function formatNumber(value) {
+      return value.toLocaleString();
+    }
+
+    function rateOf(part, whole) {
+      return whole ? ((part / whole) * 100).toFixed(1) + "%" : "N/A";
+    }
+
+    function changeText(current, previous) {
+      if (previous === null || previous === undefined) return "—";
+      const diff = current - previous;
+      const sign = diff > 0 ? "+" : "";
+      return sign + formatNumber(diff);
+    }
+
+    function addCompareRow(label, current, previous) {
+      const tbody = document.getElementById("detail-compare-body");
+      const row = document.createElement("tr");
+      const cells = [
+        label,
+        formatNumber(current),
+        previous === null ? "—" : formatNumber(previous),
+        changeText(current, previous)
+      ];
+      for (const text of cells) {
+        const cell = document.createElement("td");
+        cell.textContent = text;
+        row.appendChild(cell);
+      }
+      tbody.appendChild(row);
+    }
+
+    async function loadYearDetail() {
+      if (!params.get("year") || Number.isNaN(selectedYear)) {
+        statusLine.textContent = "No year selected. Go back to Trends and click a row.";
+        document.getElementById("detail-title").textContent = "NO YEAR SELECTED";
+        return;
+      }
+
+      try {
+        const response = await fetch("https://www.openimmigration.us/data/yearly-trends.json");
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        const data = await response.json();
+        const index = data.findIndex(function (entry) {
+          return entry.year === selectedYear;
+        });
+
+        if (index === -1) {
+          statusLine.textContent = "No data found for " + selectedYear + ".";
+          document.getElementById("detail-title").textContent = "YEAR NOT FOUND";
+          return;
+        }
+
+        const entry = data[index];
+        const previous = index > 0 ? data[index - 1] : null;
+
+        document.getElementById("detail-title").textContent = "IMMIGRATION COURT DATA FOR " + entry.year;
+        document.getElementById("detail-filed").textContent = formatNumber(entry.filed);
+        document.getElementById("detail-grants").textContent = formatNumber(entry.grants);
+        document.getElementById("detail-denials").textContent = formatNumber(entry.denials);
+        document.getElementById("detail-rate").textContent = rateOf(entry.grants, entry.filed);
+
+        addCompareRow("Filed", entry.filed, previous ? previous.filed : null);
+        addCompareRow("Grants", entry.grants, previous ? previous.grants : null);
+        addCompareRow("Denials", entry.denials, previous ? previous.denials : null);
+
+        statusLine.textContent = previous
+          ? "Compared with " + previous.year + ". Data from openimmigration.us."
+          : "No earlier year in the data to compare with. Data from openimmigration.us.";
+      } catch (error) {
+        console.error("Error fetching year detail:", error);
+        statusLine.textContent = "Data unavailable, please try refreshing.";
+      }
+    }
+
+    loadYearDetail();
+  </script>
+</body>
+</html>
